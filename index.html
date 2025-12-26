@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservya - CEO Weekly Planning Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .goals-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .goals-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .goal-card {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #764ba2;
+        }
+
+        .goal-card h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        .task-list {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .task-list h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9ff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .task-item:hover {
+            background: #e8ebff;
+            transform: translateX(5px);
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .task-title {
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .task-description {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .task-category {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .cat-timeline {
+            background: #ffd6e8;
+            color: #c71585;
+        }
+
+        .cat-hiring {
+            background: #d6f5ff;
+            color: #0077b6;
+        }
+
+        .cat-planning {
+            background: #d6ffdb;
+            color: #118c2f;
+        }
+
+        .completed .task-title {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .task-title {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍽️ Reservya - CEO Weekly Planner</h1>
+            <p>Restaurant Reservation Platform - V1 Web Launch Planning</p>
+        </div>
+
+        <div class="goals-section">
+            <h2>📋 This Week's Primary Goals</h2>
+
+            <div class="goal-card">
+                <h3>🎯 Goal 1: Determine Final Timeline from Programmers</h3>
+                <p>Get clear, actionable timeline estimates for V1 web platform completion. Identify blockers and dependencies.</p>
+            </div>
+
+            <div class="goal-card">
+                <h3>👥 Goal 2: Start Hiring Process</h3>
+                <p>Define roles, create job descriptions, and launch recruitment for critical positions needed for launch and growth.</p>
+            </div>
+
+            <div class="goal-card">
+                <h3>📅 Goal 3: Build 3-Month & 1-Month Plans</h3>
+                <p>Create strategic roadmap (3 months) and detailed sprint plan (1 month) aligned with launch timeline.</p>
+            </div>
+        </div>
+
+        <div class="task-list">
+            <h2>✅ Tomorrow's 18 Tasks</h2>
+
+            <div id="tasks-container">
+                <!-- Tasks will be populated by JavaScript -->
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress" style="width: 0%">0/18 Complete</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tasks = [
+            {
+                title: "Review Current Development Progress & Blockers",
+                description: "Analyze what's completed, what's in progress, and what blockers exist. Prepare status summary.",
+                category: "timeline"
+            },
+            {
+                title: "Prepare Technical Questions for Programmer Meeting",
+                description: "List specific questions about architecture, dependencies, testing, and deployment timeline.",
+                category: "timeline"
+            },
+            {
+                title: "Document All V1 Web Features & Requirements",
+                description: "Create comprehensive list of must-have features vs. nice-to-have for V1 launch.",
+                category: "timeline"
+            },
+            {
+                title: "Break Down Remaining Tasks by Feature",
+                description: "Create granular task breakdown for each feature (booking, payments, restaurant dashboard, etc.).",
+                category: "timeline"
+            },
+            {
+                title: "Schedule Timeline Discussion Meeting",
+                description: "Set specific time with development team to review timeline estimates and dependencies.",
+                category: "timeline"
+            },
+            {
+                title: "Create Timeline Estimation Framework",
+                description: "Prepare template for developers to provide estimates: optimistic, realistic, pessimistic scenarios.",
+                category: "timeline"
+            },
+            {
+                title: "Define Roles Needed for Hiring",
+                description: "List all positions: developers (backend/frontend), UI/UX designer, QA tester, product manager, etc.",
+                category: "hiring"
+            },
+            {
+                title: "Draft Job Descriptions for Each Position",
+                description: "Write clear JDs with responsibilities, requirements, and salary ranges for Egyptian market.",
+                category: "hiring"
+            },
+            {
+                title: "Research Egyptian Tech Hiring Platforms",
+                description: "Identify best channels: Wuzzuf, LinkedIn, tech communities, universities, startup networks.",
+                category: "hiring"
+            },
+            {
+                title: "Set Budget Allocation for New Hires",
+                description: "Define salary ranges and total hiring budget based on runway and funding.",
+                category: "hiring"
+            },
+            {
+                title: "Create 3-Month Strategic Roadmap Outline",
+                description: "High-level milestones for Month 1 (build), Month 2 (test/refine), Month 3 (launch prep).",
+                category: "planning"
+            },
+            {
+                title: "Define Month 1 Milestones & Deliverables",
+                description: "Core features completed, team onboarded, development sprint cycles established.",
+                category: "planning"
+            },
+            {
+                title: "Define Month 2 Milestones & Deliverables",
+                description: "Beta testing with select restaurants, bug fixes, payment integration finalized.",
+                category: "planning"
+            },
+            {
+                title: "Define Month 3 Milestones & Deliverables",
+                description: "Marketing campaign, restaurant partnerships secured, soft launch, full launch.",
+                category: "planning"
+            },
+            {
+                title: "Create 1-Month Detailed Sprint Plan",
+                description: "Week-by-week breakdown of next 4 weeks with specific deliverables and owners.",
+                category: "planning"
+            },
+            {
+                title: "Set Up Weekly Check-in Schedule",
+                description: "Establish recurring meetings: dev team sync, investor updates, metrics review.",
+                category: "planning"
+            },
+            {
+                title: "Identify Potential Risks & Mitigation",
+                description: "List risks (timeline delays, hiring challenges, technical debt) with backup plans.",
+                category: "planning"
+            },
+            {
+                title: "Prepare Summary Document for Execution",
+                description: "Compile all planning outputs into one executive summary document for team distribution.",
+                category: "planning"
+            }
+        ];
+
+        const tasksContainer = document.getElementById('tasks-container');
+        const progressBar = document.getElementById('progress');
+        let completedTasks = 0;
+
+        // Load saved progress from localStorage
+        const savedProgress = JSON.parse(localStorage.getItem('reservyaTasks') || '{}');
+
+        tasks.forEach((task, index) => {
+            const taskItem = document.createElement('div');
+            taskItem.className = 'task-item';
+            if (savedProgress[index]) {
+                taskItem.classList.add('completed');
+                completedTasks++;
+            }
+
+            const categoryClass = `cat-${task.category}`;
+            const categoryLabel = task.category.charAt(0).toUpperCase() + task.category.slice(1);
+
+            taskItem.innerHTML = `
+                <input type="checkbox" class="task-checkbox" ${savedProgress[index] ? 'checked' : ''} data-index="${index}">
+                <span class="task-number">${index + 1}</span>
+                <div class="task-content">
+                    <div class="task-title">${task.title}</div>
+                    <div class="task-description">${task.description}</div>
+                    <span class="task-category ${categoryClass}">${categoryLabel}</span>
+                </div>
+            `;
+
+            tasksContainer.appendChild(taskItem);
+        });
+
+        // Update progress bar initially
+        updateProgress();
+
+        // Handle checkbox changes
+        document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const index = parseInt(this.dataset.index);
+                const taskItem = this.closest('.task-item');
+
+                if (this.checked) {
+                    taskItem.classList.add('completed');
+                    completedTasks++;
+                    savedProgress[index] = true;
+                } else {
+                    taskItem.classList.remove('completed');
+                    completedTasks--;
+                    delete savedProgress[index];
+                }
+
+                localStorage.setItem('reservyaTasks', JSON.stringify(savedProgress));
+                updateProgress();
+            });
+        });
+
+        // Handle clicking on task item
+        document.querySelectorAll('.task-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (e.target.type !== 'checkbox') {
+                    const checkbox = this.querySelector('.task-checkbox');
+                    checkbox.click();
+                }
+            });
+        });
+
+        function updateProgress() {
+            const percentage = (completedTasks / tasks.length * 100).toFixed(0);
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${completedTasks}/${tasks.length} Complete (${percentage}%)`;
+        }
+    </script>
+</body>
+</html>
